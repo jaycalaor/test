@@ -1,0 +1,813 @@
+"use client";
+
+import { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "/components/ui/card";
+import { Button } from "/components/ui/button";
+import {
+  MapPin,
+  Wifi,
+  Car,
+  Coffee,
+  Store,
+  Train,
+  Clock,
+  CheckCircle,
+  Phone,
+  Mail,
+  Home,
+  Key,
+  AlertCircle,
+  ChevronRight,
+  Menu,
+  X,
+} from "lucide-react";
+
+export default function WelcomeGuide() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const attractions = [
+    {
+      name: "Mission San Luis Obispo",
+      type: "Historic Site",
+      distance: "0.5 miles",
+      icon: "🏛️",
+      description: "Beautiful 18th-century Spanish mission",
+    },
+    {
+      name: "San Luis Obispo Farmers Market",
+      type: "Market",
+      distance: "0.3 miles",
+      icon: "🌾",
+      description: "Thursday evening farmers market in downtown",
+    },
+    {
+      name: "Madonna Mountain Trail",
+      type: "Hiking",
+      distance: "1.2 miles",
+      icon: "⛰️",
+      description: "Easy hiking trail with city views",
+    },
+    {
+      name: "Bubblegum Alley",
+      type: "Unique Spot",
+      distance: "0.4 miles",
+      icon: "🎨",
+      description: "Quirky alley covered in colorful gum art",
+    },
+    {
+      name: "Bishop Peak Trail",
+      type: "Hiking",
+      distance: "3 miles",
+      icon: "🥾",
+      description: "Moderate hike with panoramic views",
+    },
+    {
+      name: "Downtown Plaza",
+      type: "Shopping/Dining",
+      distance: "0.3 miles",
+      icon: "🏪",
+      description: "Local shops, restaurants, and galleries",
+    },
+  ];
+
+  const cafes = [
+    {
+      name: "The Grind Coffee House",
+      type: "Coffee Shop",
+      distance: "0.4 miles",
+    },
+    {
+      name: "Sunroom Cafe",
+      type: "Cafe/Restaurant",
+      distance: "0.3 miles",
+    },
+    {
+      name: "Mod Coffee",
+      type: "Coffee Shop",
+      distance: "0.6 miles",
+    },
+    {
+      name: "Sally Loo's Cafe",
+      type: "Bakery/Cafe",
+      distance: "0.2 miles",
+    },
+  ];
+
+  const stores = [
+    { name: "Downtown Market", type: "Grocery", distance: "0.4 miles" },
+    {
+      name: "The Apple Farm Market",
+      type: "Farmers Market",
+      distance: "2 miles",
+    },
+    { name: "Trader Joe's", type: "Grocery", distance: "1.5 miles" },
+    { name: "Various Downtown Shops", type: "Retail", distance: "0.3 miles" },
+  ];
+
+  const checkinSteps = [
+    {
+      step: 1,
+      title: "Arrival",
+      description:
+        "Park in the designated guest parking area on the property or nearby street parking",
+      icon: Car,
+    },
+    {
+      step: 2,
+      title: "Entry",
+      description:
+        "Use the provided key code to unlock the front door. Code will be sent via email",
+      icon: Key,
+    },
+    {
+      step: 3,
+      title: "WiFi Connection",
+      description: 'Connect to "SLO_Guest" WiFi. Password is provided in the welcome packet',
+      icon: Wifi,
+    },
+    {
+      step: 4,
+      title: "Orientation",
+      description:
+        "Review house guide for thermostat, appliances, and emergency contacts",
+      icon: Home,
+    },
+  ];
+
+  const checkoutSteps = [
+    { step: 1, description: "Return all keys and access cards" },
+    { step: 2, description: "Ensure all doors and windows are locked" },
+    { step: 3, description: "Turn off lights and air conditioning/heating" },
+    { step: 4, description: "Empty trash and dishwasher if used" },
+    { step: 5, description: "Leave by 11:00 AM on checkout day" },
+  ];
+
+  const parkingInfo = [
+    {
+      type: "Primary Parking",
+      details: "Driveway parking available for 2 vehicles",
+      note: "Reserved for guests",
+    },
+    {
+      type: "Street Parking",
+      details: "Free street parking on Santa Barbara Avenue",
+      note: "Check local parking regulations",
+    },
+    {
+      type: "Guest Lot",
+      details: "Additional public parking nearby",
+      note: "Approximately 100 feet away",
+    },
+  ];
+
+  return (
+    <main className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between">
+            {/* Logo */}
+            <div className="flex items-center">
+              <Home className="h-8 w-8 text-primary" />
+              <h1 className="ml-3 text-2xl font-bold text-foreground">
+                SLO Guest
+              </h1>
+            </div>
+
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center space-x-8">
+              <a
+                href="#check-in"
+                className="text-foreground transition-colors hover:text-primary"
+              >
+                Check-In
+              </a>
+              <a
+                href="#parking"
+                className="text-foreground transition-colors hover:text-primary"
+              >
+                Parking
+              </a>
+              <a
+                href="#explore"
+                className="text-foreground transition-colors hover:text-primary"
+              >
+                Explore
+              </a>
+              <a
+                href="#amenities"
+                className="text-foreground transition-colors hover:text-primary"
+              >
+                Amenities
+              </a>
+            </nav>
+
+            {/* Mobile menu button */}
+            <div className="md:hidden">
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="text-foreground hover:text-primary"
+              >
+                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Navigation */}
+          {isMenuOpen && (
+            <div className="border-t border-border pb-4 pt-4 md:hidden">
+              <a
+                href="#check-in"
+                className="block px-3 py-2 text-foreground hover:text-primary"
+              >
+                Check-In
+              </a>
+              <a
+                href="#parking"
+                className="block px-3 py-2 text-foreground hover:text-primary"
+              >
+                Parking
+              </a>
+              <a
+                href="#explore"
+                className="block px-3 py-2 text-foreground hover:text-primary"
+              >
+                Explore
+              </a>
+              <a
+                href="#amenities"
+                className="block px-3 py-2 text-foreground hover:text-primary"
+              >
+                Amenities
+              </a>
+            </div>
+          )}
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-teal-50 to-cyan-50 py-16 lg:py-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <h1 className="mb-4 text-4xl font-black leading-tight text-foreground sm:text-5xl lg:text-6xl">
+              Welcome to{" "}
+              <span className="text-teal-600">2120 Santa Barbara</span>
+            </h1>
+
+            <p className="mx-auto mb-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              Your complete guide to enjoying San Luis Obispo. Everything you
+              need to know about your stay is right here.
+            </p>
+
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="flex items-center rounded-lg bg-white/50 px-4 py-2 text-sm font-semibold text-foreground backdrop-blur">
+                <MapPin className="mr-2 h-4 w-4 text-primary" />
+                San Luis Obispo, California
+              </div>
+              <div className="flex items-center rounded-lg bg-white/50 px-4 py-2 text-sm font-semibold text-foreground backdrop-blur">
+                <Clock className="mr-2 h-4 w-4 text-primary" />
+                Check-In: 3:00 PM | Check-Out: 11:00 AM
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Info Cards */}
+      <section className="py-12 lg:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {/* Check-In Card */}
+            <Card className="border-border transition-shadow hover:shadow-lg">
+              <CardHeader>
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-teal-100">
+                  <Key className="h-6 w-6 text-teal-600" />
+                </div>
+                <CardTitle className="text-xl font-bold">Quick Check-In</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="leading-relaxed">
+                  Access code sent via email • No physical key needed • Welcome
+                  packet in main entry
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            {/* WiFi Card */}
+            <Card className="border-border transition-shadow hover:shadow-lg">
+              <CardHeader>
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
+                  <Wifi className="h-6 w-6 text-blue-600" />
+                </div>
+                <CardTitle className="text-xl font-bold">WiFi Access</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="leading-relaxed">
+                  Network: "SLO_Guest" • Fast connection • Password in welcome
+                  packet
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            {/* Parking Card */}
+            <Card className="border-border transition-shadow hover:shadow-lg">
+              <CardHeader>
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-cyan-100">
+                  <Car className="h-6 w-6 text-cyan-600" />
+                </div>
+                <CardTitle className="text-xl font-bold">Parking</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="leading-relaxed">
+                  2 driveway spaces • Street parking available • See details
+                  below
+                </CardDescription>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Check-In Instructions */}
+      <section id="check-in" className="bg-muted/30 py-12 lg:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-black text-foreground sm:text-4xl">
+              Check-In Instructions
+            </h2>
+            <p className="mx-auto max-w-2xl text-muted-foreground">
+              Follow these steps for a smooth arrival
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-4xl">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {checkinSteps.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <Card key={index} className="border-border">
+                    <CardHeader>
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <CardTitle className="flex items-center text-lg">
+                            <span className="mr-3 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                              {item.step}
+                            </span>
+                            {item.title}
+                          </CardTitle>
+                        </div>
+                        <Icon className="h-6 w-6 text-primary" />
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-foreground">{item.description}</p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Parking Information */}
+      <section id="parking" className="py-12 lg:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-black text-foreground sm:text-4xl">
+              Parking Information
+            </h2>
+            <p className="mx-auto max-w-2xl text-muted-foreground">
+              Multiple convenient parking options available
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-4xl">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {parkingInfo.map((parking, index) => (
+                <Card key={index} className="border-border">
+                  <CardHeader>
+                    <CardTitle className="flex items-center text-lg">
+                      <Car className="mr-3 h-5 w-5 text-primary" />
+                      {parking.type}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="mb-3 font-semibold text-foreground">
+                      {parking.details}
+                    </p>
+                    <div className="flex items-start rounded-lg bg-muted/50 p-3">
+                      <AlertCircle className="mr-2 h-4 w-4 flex-shrink-0 text-primary" />
+                      <p className="text-sm text-muted-foreground">
+                        {parking.note}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Explore SLO */}
+      <section id="explore" className="bg-muted/30 py-12 lg:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-black text-foreground sm:text-4xl">
+              Explore San Luis Obispo
+            </h2>
+            <p className="mx-auto max-w-2xl text-muted-foreground">
+              Must-visit attractions and unique spots within walking distance
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {/* Attraction Card 1 */}
+            <Card className="border-border">
+              <CardHeader>
+                <div className="mb-3 text-4xl">🏛️</div>
+                <CardTitle className="text-lg">Mission San Luis Obispo</CardTitle>
+                <CardDescription>Historic Site • 0.5 miles</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-foreground">
+                  Beautiful 18th-century Spanish mission with gardens and
+                  museum. A cultural landmark in downtown SLO.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Attraction Card 2 */}
+            <Card className="border-border">
+              <CardHeader>
+                <div className="mb-3 text-4xl">🌾</div>
+                <CardTitle className="text-lg">Farmers Market</CardTitle>
+                <CardDescription>Market • 0.3 miles</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-foreground">
+                  Vibrant Thursday evening farmers market in downtown. Local
+                  produce, crafts, and street food.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Attraction Card 3 */}
+            <Card className="border-border">
+              <CardHeader>
+                <div className="mb-3 text-4xl">⛰️</div>
+                <CardTitle className="text-lg">Madonna Mountain Trail</CardTitle>
+                <CardDescription>Hiking • 1.2 miles</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-foreground">
+                  Easy hiking trail with spectacular city views. Perfect for a
+                  morning or sunset walk.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Attraction Card 4 */}
+            <Card className="border-border">
+              <CardHeader>
+                <div className="mb-3 text-4xl">🎨</div>
+                <CardTitle className="text-lg">Bubblegum Alley</CardTitle>
+                <CardDescription>Unique Spot • 0.4 miles</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-foreground">
+                  Quirky alley covered in colorful gum art. A fun and Instagram-worthy
+                  local attraction.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Attraction Card 5 */}
+            <Card className="border-border">
+              <CardHeader>
+                <div className="mb-3 text-4xl">🥾</div>
+                <CardTitle className="text-lg">Bishop Peak Trail</CardTitle>
+                <CardDescription>Hiking • 3 miles</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-foreground">
+                  Moderate hike rewarding you with panoramic views of the entire
+                  SLO Valley.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Attraction Card 6 */}
+            <Card className="border-border">
+              <CardHeader>
+                <div className="mb-3 text-4xl">🏪</div>
+                <CardTitle className="text-lg">Downtown Plaza</CardTitle>
+                <CardDescription>Shopping/Dining • 0.3 miles</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-foreground">
+                  Heart of SLO with boutique shops, galleries, restaurants, and
+                  entertainment.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Amenities Section */}
+      <section id="amenities" className="py-12 lg:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Cafes */}
+          <div className="mb-16">
+            <div className="mb-8 flex items-center">
+              <Coffee className="mr-3 h-8 w-8 text-primary" />
+              <h2 className="text-3xl font-black text-foreground">Nearby Cafes</h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {cafes.map((cafe, index) => (
+                <Card key={index} className="border-border">
+                  <CardContent className="pt-6">
+                    <p className="font-semibold text-foreground">{cafe.name}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {cafe.type}
+                    </p>
+                    <p className="mt-2 flex items-center text-sm text-primary">
+                      <MapPin className="mr-1 h-4 w-4" />
+                      {cafe.distance}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Stores */}
+          <div className="mb-16">
+            <div className="mb-8 flex items-center">
+              <Store className="mr-3 h-8 w-8 text-primary" />
+              <h2 className="text-3xl font-black text-foreground">Stores & Markets</h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {stores.map((store, index) => (
+                <Card key={index} className="border-border">
+                  <CardContent className="pt-6">
+                    <p className="font-semibold text-foreground">{store.name}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {store.type}
+                    </p>
+                    <p className="mt-2 flex items-center text-sm text-primary">
+                      <MapPin className="mr-1 h-4 w-4" />
+                      {store.distance}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Transportation */}
+          <div>
+            <div className="mb-8 flex items-center">
+              <Train className="mr-3 h-8 w-8 text-primary" />
+              <h2 className="text-3xl font-black text-foreground">
+                Transportation
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <Card className="border-border">
+                <CardHeader>
+                  <CardTitle>Local Bus Service (SLO Transit)</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="mb-4 text-foreground">
+                    Easy access to downtown and nearby areas via local bus lines.
+                    Nearest stop is within walking distance.
+                  </p>
+                  <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+                    View Routes
+                    <ChevronRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardHeader>
+                  <CardTitle>Car Rental Services</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="mb-4 text-foreground">
+                    Several car rental agencies available for exploring further.
+                    Nearest locations in downtown or airport.
+                  </p>
+                  <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+                    Find Rentals
+                    <ChevronRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Check-Out Instructions */}
+      <section className="bg-muted/30 py-12 lg:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-black text-foreground sm:text-4xl">
+              Check-Out Instructions
+            </h2>
+            <p className="mx-auto max-w-2xl text-muted-foreground">
+              Please ensure everything is ready before your departure
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-2xl">
+            <div className="space-y-4">
+              {checkoutSteps.map((item, index) => (
+                <div
+                  key={index}
+                  className="flex items-start rounded-lg border border-border bg-background p-4"
+                >
+                  <CheckCircle className="mr-4 h-6 w-6 flex-shrink-0 text-primary" />
+                  <div>
+                    <p className="font-semibold text-foreground">
+                      Step {item.step}
+                    </p>
+                    <p className="text-muted-foreground">{item.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <Card className="mt-8 border-primary/50 bg-primary/5">
+              <CardContent className="pt-6">
+                <p className="mb-3 font-semibold text-foreground">
+                  Need Help With Check-Out?
+                </p>
+                <p className="mb-4 text-muted-foreground">
+                  If you have any questions or issues during check-out, please
+                  contact us immediately.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Emergency & Contact */}
+      <section className="py-12 lg:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-black text-foreground sm:text-4xl">
+              Emergency & Support
+            </h2>
+            <p className="mx-auto max-w-2xl text-muted-foreground">
+              We're here to help during your stay
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-4xl grid grid-cols-1 gap-6 md:grid-cols-2">
+            <Card className="border-border">
+              <CardHeader>
+                <Phone className="mb-3 h-6 w-6 text-primary" />
+                <CardTitle>Property Support</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="mb-2 text-foreground font-semibold">
+                  (805) 555-0123
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Available 24/7 for emergencies and urgent issues
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border">
+              <CardHeader>
+                <Mail className="mb-3 h-6 w-6 text-primary" />
+                <CardTitle>Email Support</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="mb-2 text-foreground font-semibold">
+                  support@sloguestrentals.com
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Response within 2 hours during business hours
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border">
+              <CardHeader>
+                <AlertCircle className="mb-3 h-6 w-6 text-primary" />
+                <CardTitle>Emergency Services</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="mb-2 text-foreground font-semibold">911</p>
+                <p className="text-sm text-muted-foreground">
+                  For life-threatening emergencies only
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border">
+              <CardHeader>
+                <Home className="mb-3 h-6 w-6 text-primary" />
+                <CardTitle>Property Address</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="mb-2 text-foreground font-semibold">
+                  2120 Santa Barbara Avenue
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  San Luis Obispo, CA 93401
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border bg-card">
+        <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+          <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div>
+              <h3 className="mb-4 flex items-center text-lg font-bold text-foreground">
+                <Home className="mr-2 h-5 w-5" />
+                SLO Guest
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                Your complete guide to an amazing stay in San Luis Obispo. We're
+                committed to making your experience exceptional.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="mb-4 font-semibold text-foreground">Quick Links</h4>
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href="#check-in"
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    Check-In Guide
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#parking"
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    Parking Info
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#explore"
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    Explore SLO
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="mb-4 font-semibold text-foreground">Contact</h4>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-center text-muted-foreground">
+                  <Phone className="mr-2 h-4 w-4" />
+                  (805) 555-0123
+                </li>
+                <li className="flex items-center text-muted-foreground">
+                  <Mail className="mr-2 h-4 w-4" />
+                  support@sloguestrentals.com
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-border pt-8">
+            <p className="text-center text-sm text-muted-foreground">
+              © 2025 SLO Guest Rentals. All rights reserved. | Privacy Policy |
+              Terms of Service
+            </p>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
